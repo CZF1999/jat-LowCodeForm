@@ -101,6 +101,10 @@ defineExpose<AnnotatedSurfaceExportApi>({
 
 <template>
   <div ref="rootRef" class="html-surface" :class="{ 'is-exporting': exportMode }">
+    <ExamNavAside
+      v-if="answerContent.paper.value && !exportMode"
+      :paper="answerContent.paper.value"
+    />
     <div class="paper-row">
       <div
         ref="stageRef"
@@ -203,14 +207,9 @@ defineExpose<AnnotatedSurfaceExportApi>({
           </div>
         </div>
       </div>
-
-      <ExamNavAside
-        v-if="answerContent.paper.value && !exportMode"
-        :paper="answerContent.paper.value"
-      />
     </div>
     <p v-show="!exportMode" class="hint">
-      Vue 试卷：内容区略宽于 A4 以免得分表换行；题号导航在试卷外，不进入 PDF。
+      Vue 试卷：内容区略宽于 A4 以免得分表换行；题号导航在试卷上方，不进入 PDF。
     </p>
   </div>
 </template>
@@ -227,11 +226,11 @@ defineExpose<AnnotatedSurfaceExportApi>({
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 16px;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
+  min-width: 0;
   margin: 0 auto;
   box-sizing: border-box;
+  overflow-x: auto;
 }
 
 .stage {

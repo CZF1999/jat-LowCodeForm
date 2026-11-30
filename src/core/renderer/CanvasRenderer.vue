@@ -8,6 +8,8 @@
       :class="['canvas', `canvas-layout-${pageSettings.layout || 'vertical'}`]"
       :style="{
         width: pageSettings.width || '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
         backgroundColor: pageSettings.backgroundColor || '#ffffff',
         justifyContent: 'left'
       }"
@@ -100,7 +102,7 @@ const handleCanvasClick = (event: MouseEvent): void => {
   position: relative;
   flex: 1;
   overflow-y: auto;
-  overflow-x: hidden;
+  overflow-x: auto;
   border: 1px solid #e0e0e0;
   border-radius: 4px;
   background-color: #f5f7fa;

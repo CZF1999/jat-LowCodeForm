@@ -1,4 +1,4 @@
-<!-- 题号导航：放在试卷 stage 外，不参与 PDF 导出 -->
+<!-- 题号导航：放在试卷上方，不参与 PDF 导出 -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { PaperDetail } from '../paperTypes'
@@ -22,7 +22,7 @@ function handleItemBoxClick(tmid: number) {
         {{ resolveQuesType(item.tmlxdm).lxmc }}
         <span class="item-num">（每题{{ item.fs }}分，共{{ item.dgtmlxzf }}分）</span>
       </div>
-      <div>
+      <div class="item-boxes">
         <button
           v-for="(tm, index) in item.tmxx"
           :key="tm.tmid"
@@ -40,33 +40,47 @@ function handleItemBoxClick(tmid: number) {
 
 <style scoped>
 .exam-nav {
-  flex-shrink: 0;
-  width: 200px;
-  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  margin-bottom: 12px;
   background: #fff;
   border: 1px solid #a9adb5;
   border-radius: 4px;
-  align-self: flex-start;
-  position: sticky;
-  top: 8px;
-  max-height: 70vh;
-  overflow: auto;
-  box-sizing: border-box;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
 }
 
 .nav-group {
-  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
 }
 
 .item-list {
-  font-size: 14px;
+  font-size: 13px;
   color: #333;
-  margin-bottom: 4px;
+  white-space: nowrap;
 }
 
 .item-num {
-  font-size: 13px;
+  font-size: 12px;
   color: #999;
+}
+
+.item-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .tm-box {
@@ -74,14 +88,14 @@ function handleItemBoxClick(tmid: number) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  margin: 4px;
+  width: 28px;
+  height: 28px;
+  margin: 2px;
   border-radius: 2px;
   background: rgba(13, 155, 126, 0.1);
   border: 1px solid #0d9b7e;
   color: #009865;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .tm-box.no-df {

@@ -187,7 +187,7 @@ onMounted(() => {
         settings: {
           title: "Page",
           backgroundColor: "#ffffff",
-          width: "1200px",
+          width: "100%",
           height: "800px",
           meta: {},
           // 表单级配置
