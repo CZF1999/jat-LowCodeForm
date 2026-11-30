@@ -108,7 +108,13 @@ function sectionIndex(i: number) {
 
 .exam-scope {
   margin-bottom: 16px;
-  overflow-x: auto;
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.exam-scope :deep(.el-descriptions) {
+  width: 100%;
 }
 
 .exam-scope :deep(.el-descriptions__table) {
