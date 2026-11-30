@@ -40,7 +40,7 @@ function handleItemBoxClick(tmid: number) {
 
 <style scoped>
 .exam-nav {
-  position: sticky;
+  /* position: sticky; */
   top: 0;
   z-index: 5;
   width: 100%;
